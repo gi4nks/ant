@@ -7,6 +7,7 @@ export interface AntAuthConfig {
   loginPath?: string;
   successRedirect?: string;
   tokenTTL?: string;
+  cookieSecure?: boolean;
 }
 
 export interface AntAuthResolvedConfig extends Required<AntAuthConfig> {

@@ -16,6 +16,11 @@ export function resolveConfig(config: AntAuthConfig = {}): AntAuthResolvedConfig
     loginPath: config.loginPath || '/login',
     successRedirect: config.successRedirect || '/',
     tokenTTL: config.tokenTTL || env?.ANT_TOKEN_TTL || (process.env.NODE_ENV === 'production' ? '1d' : '7d'),
+    cookieSecure: config.cookieSecure ?? (
+      process.env.ANT_COOKIE_SECURE !== undefined
+        ? process.env.ANT_COOKIE_SECURE !== 'false'
+        : process.env.NODE_ENV === 'production'
+    ),
     secretBytes: new Uint8Array(0), // Placeholder, set below
   };
 

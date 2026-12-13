@@ -5,7 +5,7 @@ export async function setSessionCookie(config: AntAuthResolvedConfig, token: str
   const cookieStore = await cookies();
   cookieStore.set(config.sessionCookieName, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: config.cookieSecure,
     sameSite: 'strict',
     path: '/',
   });
