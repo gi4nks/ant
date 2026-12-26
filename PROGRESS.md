@@ -16,3 +16,9 @@ Next task: done
 
 ## T4 — Context-sync (docs): the new `./core` subpath is a public API/module-boundary change — replace-don't-append CONTEXT.md summary of the ant package surface (root Next.js API + framework-agnostic `./core`) and create/update the relevant ADR under `docs/adr/` documenting the framework-agnostic core split. [2026-12-26 08:20:11]
 - **Verify**: `flow context check` passed (auto-verified by `flow`).
+
+## Cycle completion [2026-12-26]
+- **Commit**: `35cfa01` chore: commit flow plan/progress docs and add missing @eslint/js devDependency for lint gate (on `flow/add-a-framework-agnostic-core-su-20261226`, on top of T1–T4 commits `161ff9d`..`c3d229e`)
+- **Verification**: `npx tsc --noEmit` ✅, `npm run lint` ✅ (0 errors, 8 warnings), `npm test` ✅ (27/27)
+- **Push**: ✅ pushed to `origin` and `gitea` (`flow/add-a-framework-agnostic-core-su-20261226`)
+- **Deploy**: No deploy target configured; skipped deploy.
