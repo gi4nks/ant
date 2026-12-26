@@ -1,3 +1,11 @@
+# [2.2.0](https://github.com/gi4nks/ant/compare/v2.1.0...v2.2.0) (2026-12-26)
+
+
+### Features
+
+* **flow:** T1 — Add new ADRs `003` (HS256 JWT via `jose` + bcrypt password core, evidenced by `src/core/token.ts`, `src/core/password.ts`, `src/core/auth.ts`) and `004` (dual-remote GitHub/Gitea release flow with semantic-release, evidenced by `git remote -v`, `.github/workflows/release.yml`, `package.json` release config); gather dates/rationale via `git log --oneline` first and mark inferences. ([e7a457d](https://github.com/gi4nks/ant/commit/e7a457d889bab0423a8c7581a077f4d2be63ed0b))
+* **flow:** T2 — Rewrite `CONTEXT.md` (architecture: entry points, `.` vs `./core` exports, token/cookie flow, env config; shared helpers; domain invariants: secret handling, HS256, secure cookie flags, mandatory password hash in prod / no plaintext in prod; ADR index listing all ADRs incl. new 003/004) and append a short "Exports" section to `README.md` (`.` = Next.js session/cookies/middleware from TS source; `./core` = compiled `dist/core.mjs`/`dist/core.js`, requires `npm run build` to produce gitignored `dist/` before copying into non-Next.js consumers such as flowstate). ([e5d123b](https://github.com/gi4nks/ant/commit/e5d123bdd7163c1a3555cb5f61f95a75fb636757))
+
 # [2.1.0](https://github.com/gi4nks/ant/compare/v2.0.0...v2.1.0) (2026-12-26)
 
 
