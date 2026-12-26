@@ -10,6 +10,10 @@
 
 * Removed multi-user support (provider API), rate-limiting, and built-in UI components. Environment validation is now internal (removed zod dependency). Plaintext passwords are now strictly forbidden in production.
 
+## [2.0.2] - 2026-12-26
+
+- Release v2.0.2
+
 ## [2.0.1] - 2026-12-26
 
 - Release v2.0.1
