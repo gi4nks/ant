@@ -22,6 +22,9 @@ describe('middleware integration', () => {
     passwordHash: '',
     sessionCookieName: 'session',
     loginPath: '/login',
+    successRedirect: '/',
+    cookieSecure: false,
+    rateLimit: { maxAttempts: 5, windowMs: 60000 },
     tokenTTL: '1h',
   };
 

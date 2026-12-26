@@ -1,0 +1,45 @@
+project = "ant"
+workflow = "local"
+profile = "local-fast"
+pinned_skills = []
+
+
+# Optional execution & planning guardrails (uncomment to override defaults):
+# max_turns_per_step = 25          # Per-step turn cap (default: 25) to avoid runaway retry loops
+# plan_gate_mode = "warn"          # Plan Gate mode: "warn" (default) or "block" on risky combined refactors
+#
+# For the [verify] section below (uncomment inside [verify], not at root):
+# error_profile = "auto"           # Diagnostic extractor: "auto" | "generic" | "cargo" | "ts" | "python" | "java"
+
+[verify]
+
+[git]
+remote = "origin"
+branch = "main"
+auto_branch = true
+branch_prefix = "flow/"
+auto_commit_step = true
+step_no_verify = true
+merge_strategy = "no-ff"
+
+[deploy]
+
+[complete]
+steps = [
+    "verify",
+    "archive",
+    "commit",
+    "merge",
+    "push",
+    "deploy",
+    "health",
+]
+
+[context]
+file = "CONTEXT.md"
+adr_dir = "docs/adr"
+max_lines = 100
+max_tokens = 2000
+max_rule_tokens = 400
+
+[context.rules]

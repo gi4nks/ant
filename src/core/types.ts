@@ -8,6 +8,7 @@ export interface AntAuthConfig {
   successRedirect?: string;
   tokenTTL?: string;
   cookieSecure?: boolean;
+  rateLimit?: { maxAttempts: number; windowMs: number };
 }
 
 export interface AntAuthResolvedConfig extends Required<AntAuthConfig> {

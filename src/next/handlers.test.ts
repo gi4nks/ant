@@ -22,6 +22,7 @@ describe('handlers', () => {
     sessionCookieName: 'session',
     loginPath: '/login',
     successRedirect: '/',
+    cookieSecure: false,
     tokenTTL: '1d',
     rateLimit: { maxAttempts: 5, windowMs: 60000 }
   };

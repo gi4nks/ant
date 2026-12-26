@@ -21,6 +21,7 @@ export function resolveConfig(config: AntAuthConfig = {}): AntAuthResolvedConfig
         ? process.env.ANT_COOKIE_SECURE !== 'false'
         : process.env.NODE_ENV === 'production'
     ),
+    rateLimit: config.rateLimit ?? { maxAttempts: 5, windowMs: 60000 },
     secretBytes: new Uint8Array(0), // Placeholder, set below
   };
 
