@@ -12,6 +12,7 @@
 *   **Target**: Framework-agnostic Node.js runtimes (e.g., Hono, Express, bare Bun/Node scripts).
 *   **Features**: Pure, low-level primitives for JWT signing/verification, password hashing (bcrypt), and configuration resolution.
 *   **Dependencies**: Zero framework dependencies (uses `jose` and `bcryptjs` directly).
+*   **Resolution**: `./core` resolves to compiled `dist/core.*` artifacts (tsup: ESM `.mjs`, CJS `.js`, `.d.ts`) instead of raw TypeScript source, avoiding Node's `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING` in plain-Node consumers. The root `"."` export remains source-based for Next.js.
 *   **Usage**: `import { signToken, verifyToken } from '@gi4nks/ant/core'`.
 
 ## Architecture
