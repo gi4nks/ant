@@ -10,6 +10,11 @@
       "types": "./dist/index.d.ts",
       "import": "./src/index.ts",
       "require": "./src/index.ts"
+    },
+    "./core": {
+      "types": "./src/core/index.ts",
+      "import": "./src/core/index.ts",
+      "require": "./src/core/index.ts"
     }
   },
   "publishConfig": {
