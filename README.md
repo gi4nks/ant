@@ -70,6 +70,13 @@ if (session) {
 }
 ```
 
+## Exports
+
+Ant provides two export paths to support different runtime environments:
+
+- `.` (Root API): Optimized for **Next.js**. Consumes TypeScript source directly and includes high-level helpers for session management, cookie handling, and middleware integration.
+- `./core` (Core API): Optimized for **Framework-agnostic Node.js** (e.g., Hono, Express, Bun). Resolves to compiled artifacts (`dist/core.mjs`, `dist/core.js`). Requires running `npm run build` to generate the gitignored `dist/` directory before consuming this package in non-Next.js projects.
+
 ## Security
 
 1. **CSRF Protection**: Automatic for all `POST`, `PUT`, `DELETE`, `PATCH` methods in the middleware.
