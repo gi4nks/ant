@@ -17,3 +17,20 @@
 
 ## Architecture
 The library follows a "Core + Adapter" pattern. The `src/core` directory contains all business logic and cryptographic primitives that are completely decoupled from the HTTP layer. The `src/next` directory provides the Next.js-specific adapters (cookies, headers, middleware) that consume the core primitives. This separation ensures that the authentication logic can be reused across the monorepo without forcing a Next.js dependency on non-Next.js projects.
+
+## Exports
+- `.` (Root): Source-based TypeScript exports for Next.js. Includes `AntAuth`, `auth` instance, middleware, and session helpers. Requires `next/headers` and `next/server`.
+- `./core`: Compiled framework-agnostic primitives (`dist/core.mjs` for ESM, `dist/core.js` for CJS). Requires `npm run build` to generate the `dist/` directory (which is gitignored) before consuming in non-Next.js environments like flowstate.
+
+## Domain Invariants
+- **Secret Handling**: Requires `ANT_JWT_SECRET` of at least 32 characters.
+- **Production Security**: Plaintext passwords are forbidden in production; `ANT_AUTH_PASSWORD_HASH` (bcrypt) is mandatory.
+- **Algorithm**: Uses HS256 for JWT signing and verification.
+- **Cookie Flags**: Secure cookies are the default in production (`HttpOnly`, `Secure`, `SameSite=Strict`).
+
+## ADR Index
+See `docs/adr/` for architectural decisions:
+- 001-framework-agnostic-core.md
+- 002-core-subpath-compiled-export.md
+- 003-hs256-jwt-bcrypt-core.md
+- 004-dual-remote-release-flow.md
